@@ -182,3 +182,10 @@ ul,ol{padding:0;list-style:none}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .tilt-r,.tilt-l,.mark,.kicker,.logo{transform:none}
 }
+
+/* Ocupación del salón */
+.occ{width:100%;background:var(--ink);padding:10px 0 0}
+.occ[hidden]{display:none}
+.occ__label{margin:0 0 8px;text-align:center;color:var(--cream);font-weight:800;font-size:.9rem;letter-spacing:.3px}
+.occ__track{width:100%;height:14px;background:#000}
+.occ__fill{height:100%;width:0;transition:width .6s ease,background-color .6s ease}

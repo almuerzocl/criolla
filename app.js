@@ -296,15 +296,41 @@
     if (pending) window.addEventListener("cookie-consent-change", schedule, { once: true }); else schedule();
   }
 
+  /* ---------- Ocupación del salón (solo color, sin cifras) ---------- */
+  const OCC_STALE_MS = 15 * 60 * 1000;
+  const lerp = (a, b, t) => a + (b - a) * t;
+  /** <70 % verde · 70–90 % verde→amarillo · 90–96 % amarillo→rojo · ≥96 % rojo sólido. */
+  function occColor(r) {
+    const G = 130, Y = 48, R = 0;
+    let h;
+    if (r < 0.7) h = G; else if (r < 0.9) h = lerp(G, Y, (r - 0.7) / 0.2); else if (r < 0.96) h = lerp(Y, R, (r - 0.9) / 0.06); else h = R;
+    return `hsl(${h.toFixed(0)} 80% 45%)`;
+  }
+  async function loadOccupancy() {
+    const box = $("#ocupacion"); if (!box) return;
+    try {
+      const { day, minutes } = nowInChile();
+      const open = day !== "saturday" && day !== "sunday" && minutes >= 12 * 60 && minutes < 16 * 60;
+      const res = open ? await fetch("/api/ocupacion", { cache: "no-cache" }) : null;
+      const d = res && res.ok ? await res.json() : null;
+      if (!d || d.ratio == null || Date.now() - Date.parse(d.updatedAt) > OCC_STALE_MS) { box.hidden = true; return; }
+      const fill = $("#occ-fill");
+      fill.style.width = (Math.max(0, Math.min(1, d.ratio)) * 100).toFixed(1) + "%";
+      fill.style.background = occColor(d.ratio);
+      box.hidden = false;
+    } catch { box.hidden = true; }
+  }
+
   /* ---------- Inicio ---------- */
   wireLinks();
   renderToday();
   const nav = $('a[href="#novedades"]'); if (nav) nav.hidden = true;
   Promise.all([loadRestaurant(), loadMenu()]).then(() => { if (state.items.length) renderMenu(); });
   loadNews();
+  loadOccupancy();
   setupPopup();
 
   // Menú vivo: se vuelve a leer cada minuto mientras la pestaña está visible, y al volver a ella.
-  setInterval(() => { if (!document.hidden) loadMenu(); }, (C.refreshSeconds || 60) * 1000);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) { loadMenu(); loadRestaurant(); } });
+  setInterval(() => { if (!document.hidden) { loadMenu(); loadOccupancy(); } }, (C.refreshSeconds || 60) * 1000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { loadMenu(); loadRestaurant(); loadOccupancy(); } });
 })();

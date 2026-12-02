@@ -1,0 +1,6 @@
+worker.js
+wrangler.toml
+migrations
+CONTENIDO.md
+.assetsignore
+.wrangler
