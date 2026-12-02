@@ -1,0 +1,17 @@
+name = "criolla"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "."
+binding = "ASSETS"
+# Solo /api/* pasa primero por el Worker; el resto lo sirven los archivos estáticos como antes.
+run_worker_first = ["/api/*"]
+
+[vars]
+RESTAURANT_ID = "c8f518ae-2da9-4bb4-a95f-cca4c6b96056"
+SUPABASE_URL = "https://kqanordhsmbtcwtjtrme.supabase.co"
+# Respaldo directo a Fudo (opcional). Sin FUDO_URL el Worker solo lee lo que escribe fudo-sync.
+# FUDO_URL = "https://..."          endpoint que entrega el indicador de personas
+# FUDO_PEOPLE_PATH = "data.people"  ruta (con puntos) al número dentro del JSON
+# Secretos (wrangler secret put): SUPABASE_SERVICE_KEY, FUDO_TOKEN
