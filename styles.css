@@ -184,8 +184,8 @@ ul,ol{padding:0;list-style:none}
 }
 
 /* Ocupación del salón */
-.occ{width:100%;background:var(--ink);padding:10px 0 0}
+.occ{width:100%;background:var(--ink);padding:16px 0 0}
 .occ[hidden]{display:none}
-.occ__label{margin:0 0 8px;text-align:center;color:var(--cream);font-weight:800;font-size:.9rem;letter-spacing:.3px}
-.occ__track{width:100%;height:14px;background:#000}
+.occ__label{margin:0 16px 12px;text-align:center;color:var(--cream);font-weight:900;font-size:clamp(1.15rem,3.2vw,1.75rem);letter-spacing:.3px}
+.occ__track{width:100%;height:32px;background:#000}
 .occ__fill{height:100%;width:0;transition:width .6s ease,background-color .6s ease}
