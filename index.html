@@ -106,7 +106,7 @@
           <p style="font-weight:600;font-size:1rem;margin:0 0 16px;max-width:420px;">Encarga tu almuerzo y déjalo listo para cuando cruces la puerta. Cero fila, cero "¿ya está?". Llegas, te sientas, comes.</p>
           <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
             <button onClick="{{ startListo }}" style="background:var(--yellow);border:3px solid var(--ink);border-radius:999px;padding:13px 22px;font-family:'Archivo';font-weight:900;font-size:15px;box-shadow:5px 5px 0 var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s;" style-hover="transform:translate(-2px,-2px) rotate(-1deg);box-shadow:7px 7px 0 var(--ink)" style-active="transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)">⏰ Encargar ahora</button>
-            <span style="font-size:12px;font-weight:700;opacity:.8;">🔒 Inicia sesión con Almuerzo.cl</span>
+            <span style="font-size:12px;font-weight:700;opacity:.8;">🔒 Inicia sesión</span>
           </div>
         </div>
         <div style="flex:0 0 130px;min-width:120px;background:var(--ink);display:flex;align-items:center;justify-content:center;font-size:64px;">⏰</div>
@@ -121,7 +121,7 @@
           <p style="font-weight:600;font-size:1rem;margin:0 0 16px;max-width:420px;">Encarga lo que quieras a la hora que quieras y pásalo a buscar empacado y listo. Para la oficina, la casa o el banco de la plaza.</p>
           <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
             <button onClick="{{ startRecoger }}" style="background:var(--pink);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:13px 22px;font-family:'Archivo';font-weight:900;font-size:15px;box-shadow:5px 5px 0 var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s;" style-hover="transform:translate(-2px,-2px) rotate(1deg);box-shadow:7px 7px 0 var(--ink)" style-active="transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)">🛍️ Pedir para llevar</button>
-            <span style="font-size:12px;font-weight:700;opacity:.8;">🔒 Inicia sesión con Almuerzo.cl</span>
+            <span style="font-size:12px;font-weight:700;opacity:.8;">🔒 Inicia sesión</span>
           </div>
         </div>
       </div>
@@ -134,7 +134,7 @@
           <p style="font-weight:600;font-size:1rem;margin:0 0 16px;max-width:420px;">¿Prefieres comer aquí, con mantel y todo? Aparta tu mesa para desayuno, almuerzo o snack y llega derecho a sentarte.</p>
           <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
             <button onClick="{{ startReservar }}" style="background:var(--turq);border:3px solid var(--ink);border-radius:999px;padding:13px 22px;font-family:'Archivo';font-weight:900;font-size:15px;box-shadow:5px 5px 0 var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s;" style-hover="transform:translate(-2px,-2px) rotate(-1deg);box-shadow:7px 7px 0 var(--ink)" style-active="transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)">🍽️ Reservar mesa</button>
-            <span style="font-size:12px;font-weight:700;opacity:.8;">🔒 Inicia sesión con Almuerzo.cl</span>
+            <span style="font-size:12px;font-weight:700;opacity:.8;">🔒 Inicia sesión</span>
           </div>
         </div>
         <div style="flex:0 0 130px;min-width:120px;background:var(--ink);display:flex;align-items:center;justify-content:center;font-size:64px;">🍽️</div>
@@ -214,12 +214,12 @@
     <div style="width:min(1180px,94vw);margin:0 auto;position:relative;display:flex;flex-wrap:wrap;gap:30px;align-items:center;">
       <div style="flex:1 1 300px;">
         <h2 style="font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:clamp(2rem,8vw,3.6rem);margin:0 0 10px;line-height:.92;">Acceso<br>clientes</h2>
-        <p style="font-weight:600;font-size:1.05rem;max-width:430px;margin:0;">Para pedir, reservar o ver tu disponibilidad personalizada necesitamos saber quién eres. Usamos <strong>Almuerzo.cl</strong> — un clic y adentro. Sin formularios eternos ni contraseñas que nadie recuerda.</p>
+        <p style="font-weight:600;font-size:1.05rem;max-width:430px;margin:0;">Para pedir, reservar o ver tu disponibilidad personalizada necesitamos saber quién eres. Usamos un inicio de sesión rápido — un clic y adentro. Sin formularios eternos ni contraseñas que nadie recuerda.</p>
       </div>
       <div style="flex:1 1 300px;max-width:430px;">
         <sc-if value="{{ loggedOut }}" hint-placeholder-val="{{ true }}">
           <div style="background:var(--paper);border:3px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--ink);padding:24px;transform:rotate(-1deg);">
-            <div style="font-family:'Archivo';font-weight:900;font-size:18px;margin-bottom:4px;">Ingresa con Almuerzo.cl</div>
+            <div style="font-family:'Archivo';font-weight:900;font-size:18px;margin-bottom:4px;">Ingresa</div>
             <div style="font-size:13px;opacity:.7;margin-bottom:16px;">SSO seguro · sin escribir email ni clave</div>
             <button onClick="{{ loginDirect }}" style="width:100%;background:var(--green);color:#fff;border:3px solid var(--ink);border-radius:14px;padding:15px;font-family:'Archivo';font-weight:900;font-size:17px;box-shadow:5px 5px 0 var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s;" style-hover="transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)" style-active="transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)">🔑 Ingresar con mis credenciales</button>
           </div>
@@ -239,13 +239,6 @@
   <!-- ============ 11 + 10 PARTNERS ============ -->
   <section style="padding:48px 0 50px;scroll-margin-top:120px;background:var(--cream);">
     <div style="width:min(1180px,94vw);margin:0 auto;display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
-      <!-- Almuerzo.cl -->
-      <div style="background:var(--ink);color:var(--cream);border:3px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--pink);padding:26px;">
-        <div style="display:inline-flex;align-items:center;gap:9px;background:var(--cream);color:var(--ink);padding:8px 14px;border-radius:12px;font-weight:900;font-family:'Archivo';font-size:18px;"><span style="background:var(--orange);width:26px;height:26px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;">🍴</span>Almuerzo<span style="color:var(--orange);">.cl</span></div>
-        <h3 style="font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:clamp(1.5rem,5vw,2.2rem);margin:16px 0 8px;color:#fff;">¿Qué es Almuerzo.cl?</h3>
-        <p style="font-weight:500;font-size:14px;line-height:1.5;opacity:.85;margin:0 0 18px;">Es la plataforma con la que inicias sesión y se gestionan todos tus pedidos y reservas en Cri-Olla. Una sola cuenta, todos tus antojos ordenaditos.</p>
-        <a href="https://almuerzo.cl" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;background:var(--orange);color:var(--ink);border:3px solid var(--cream);border-radius:999px;padding:11px 20px;font-family:'Archivo';font-weight:900;font-size:14px;box-shadow:4px 4px 0 var(--pink);">Visitar almuerzo.cl ↗</a>
-      </div>
       <!-- Google Business -->
       <div style="background:var(--paper);border:3px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--turq);padding:26px;">
         <div style="display:inline-flex;align-items:center;gap:8px;font-weight:900;font-family:'Archivo';font-size:16px;"><span style="font-size:22px;">⭐</span>Google Business Profile</div>
@@ -303,7 +296,7 @@
       <span style="font-size:20px;">🌿</span>
     </div>
     <p style="font-weight:600;font-size:14px;opacity:.7;margin:18px 0 4px;">Desayunos, almuerzos y snacks recién hechos · Las Condes</p>
-    <p style="font-weight:600;font-size:12px;opacity:.45;margin:0;">Hecho con harto cariño (y un poco de perejil). Pedidos vía Almuerzo.cl</p>
+    <p style="font-weight:600;font-size:12px;opacity:.45;margin:0;">Hecho con harto cariño (y un poco de perejil).</p>
   </footer>
 
   <!-- ============ FLOATING WHATSAPP ============ -->
@@ -325,7 +318,7 @@
           <div style="text-align:center;padding:6px 0;">
             <div style="font-size:46px;">🔒</div>
             <div style="font-family:'Archivo';font-weight:900;font-size:21px;margin:8px 0 6px;">Primero, identifícate</div>
-            <p style="font-weight:500;font-size:14px;opacity:.75;max-width:380px;margin:0 auto 20px;line-height:1.5;">Para pedir necesitamos saber quién eres. Cri-Olla usa <strong>Almuerzo.cl</strong>: un solo clic, sin escribir email ni contraseña.</p>
+            <p style="font-weight:500;font-size:14px;opacity:.75;max-width:380px;margin:0 auto 20px;line-height:1.5;">Para pedir necesitamos saber quién eres. Cri-Olla usa un inicio de sesión rápido: un solo clic, sin escribir email ni contraseña.</p>
             <button onClick="{{ login }}" style="width:100%;background:var(--green);color:#fff;border:3px solid var(--ink);border-radius:16px;padding:16px;font-family:'Archivo';font-weight:900;font-size:17px;box-shadow:5px 5px 0 var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s;" style-hover="transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)" style-active="transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)">🔑 Ingresar con Almuerzo.cl</button>
             <div style="font-size:11px;opacity:.5;margin-top:10px;">SSO simulado · autenticación con un clic</div>
           </div>
