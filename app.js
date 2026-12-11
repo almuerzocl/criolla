@@ -166,8 +166,8 @@
   const HIDDEN_CATS = /\bgeneral\b/i; // categoría interna: no se despliega en la web
   const LUNCH = [/econ[oó]mico/i, /especial/i, /llevar/i];
   function categoryGroups() {
-    const hiddenIds = new Set(state.cats.filter((c) => c.is_visible === false).map((c) => c.id));
-    const hiddenNames = new Set(state.cats.filter((c) => c.is_visible === false).map((c) => c.name));
+    const hiddenIds = new Set(state.cats.filter((c) => c.is_visible_web === false).map((c) => c.id));
+    const hiddenNames = new Set(state.cats.filter((c) => c.is_visible_web === false).map((c) => c.name));
     const byName = new Map();
     state.items.forEach((it) => {
       if (isSoldOut(it) || hiddenIds.has(it.category_id)) return;
@@ -230,7 +230,7 @@
     try {
       const [items, cats] = await Promise.all([
         api(`menu_items?restaurant_id=eq.${id}&is_available=eq.true&select=id,name,description,price,takeaway_price,category,category_id,image_url,is_available,is_available_for_takeaway,stock_managed,current_stock,disabled_by_stock,position&order=position`),
-        api(`menu_categories?restaurant_id=eq.${id}&select=id,name,position,is_visible&order=position`),
+        api(`menu_categories?restaurant_id=eq.${id}&select=id,name,position,is_visible_web&order=position`),
       ]);
       // Solo se publican los platos marcados como disponibles (el filtro de la consulta se repite aquí por si cambia la consulta).
       state.items = items.filter((it) => it.is_available === true); state.cats = cats; state.updated = new Date();
